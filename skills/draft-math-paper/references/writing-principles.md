@@ -23,6 +23,11 @@ Style Note provided to writers). Do not load legacy writing or review checklists
   auxiliary object arrives, the reader should already feel why it is needed
   there. Place small, illuminating concrete examples *before* or immediately
   alongside heavy general constructions whenever they make the mechanism click.
+- **Introduce specialized machinery just-in-time, not in an upfront dump.** Keep
+  an opening Conventions/Preliminaries subsection lean (only notation used
+  throughout). Introduce specialized cochain conventions, auxiliary formulas, or
+  technical tools right where the paper first needs them, when the reader
+  already sees why they matter.
 
 ## 2. Calibrated intuition vs. formal precision
 
