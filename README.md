@@ -8,29 +8,25 @@ zero-bloat verification.
 
 1. **Right model in the right role.**
    - **Blueprint Architect** (`Claude Fable 5.2`, or `GPT-6.3-Astra` fallback):
-     distills verified mathematical notes into a clean, prose-free Proof
-     Blueprint with sharp formulations and exact hypotheses.
-   - **Exposition Architect & Author** (`Gemini 4 Neon High`): owns all
-     human-facing storytelling—writes the Body Skeleton (Sections 2–N), polishes
-     proofs into natural mathematical English, and writes the Abstract and
-     Introduction from a **blank page** once the body is settled.
+     distills mathematical notes into a compact, prose-free Proof Blueprint.
+   - **Exposition Architect & Author** (`Gemini 4 Neon High`): owns human-facing
+     storytelling—writes the Body Skeleton (Sections 2–N), polishes proofs, and
+     writes the Abstract and Introduction from a **blank page** once the body is
+     settled.
    - **Proof Specialist** (`GPT-6.3-Astra High`, or `Claude Fable 5.2`): fills
-     only `\begin{proof}...\end{proof}` blocks, boxed out of rewriting
-     motivation or adding defensive digressions.
+     only `\begin{proof}...\end{proof}` blocks without rewriting motivation.
    - **Math & Citation Auditor** (`GPT-6.3-Astra High`, read-only): verifies
-     formal statements and proofs without nitpicking intuitive motivation, and
-     keeps forensic citation evidence in private audit records rather than in
-     manuscript prose.
-   - **Plain Conference-Colleague Reader** (`Claude Opus`, `--disable-slash-commands`,
-     zero skills, reading a compiled-number frozen copy): delivers one honest
-     human reaction on story, proportion, notation load, and clarity.
-2. **No multi-round defensive patch ratchet.** Instead of 5–7 iterative
-   adversarial review rounds that double the Introduction and bloat secondary
-   comparisons, run a clean 5-stage build plus **one** bounded colleague-feedback
-   pass (Stage 4b) with a fast math diff re-audit.
-3. **Tiny, portable principles (~85 lines).** Keep writing guidance short,
-   paper-agnostic, and taste-first; keep host-specific formatting and phrasebooks
-   in an optional ~10-line host note supplied only to writers, never to readers.
+     formal statements and proofs, keeping forensic citation records private.
+   - **Plain Colleague Reader** (`Claude Opus`, `--disable-slash-commands`, zero
+     skills, reading a compiled-number frozen copy): gives one honest human
+     reaction on story, proportion, notation load, and clarity.
+2. **Architecture over rule bloat.** Four structural mechanisms—role separation,
+   blank-page Abstract/Introduction, compiled-number reading copies, and a
+   single bounded colleague-feedback pass (Stage 4b)—replace multi-round
+   defensive review ratchets.
+3. **Minimal, portable principles (~35 lines).** Keep writing guidance short,
+   universal, and paper-agnostic; keep host-specific formatting and phrasebooks
+   in an optional ~10-line host note supplied only to writers.
 
 ## Layout
 
