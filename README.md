@@ -49,6 +49,6 @@ skills/draft-math-paper/
 Symlink `skills/draft-math-paper` into your agent skill directories:
 
 ```sh
-ln -sfn ~/math-paper-studio/skills/draft-math-paper ~/.gemini/config/skills/draft-math-paper
-ln -sfn ~/math-paper-studio/skills/draft-math-paper ~/.claude/skills/draft-math-paper
+ln -sfn /path/to/math-paper-studio/skills/draft-math-paper ~/.gemini/config/skills/draft-math-paper
+ln -sfn /path/to/math-paper-studio/skills/draft-math-paper ~/.claude/skills/draft-math-paper
 ```
