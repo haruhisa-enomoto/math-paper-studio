@@ -92,7 +92,9 @@ Replace every `\begin{proof}\emph{[TODO for proof-filler: ...]}\end{proof}` in
 - Do NOT edit the Abstract or Introduction placeholders.
 - Do NOT rewrite section openings, motivations, remarks, or transitions, and
   do NOT add defensive external comparison proofs.
-- Keep numbered equations minimal and avoid throwaway local aliases.
+- Keep numbered equations minimal, avoid throwaway local aliases, and display
+  exact sequences, distinguished triangles, or commutative diagrams where
+  diagram chasing is clearer than prose map descriptions.
 - If a skeleton statement has a missing hypothesis or sign mismatch that makes
   the proof fail, make the minimal exact mathematical fix in that statement and
   list it in your summary for Stage 3.
@@ -186,9 +188,10 @@ Read the plain colleague review at <work-dir>/opus-colleague.md. Make ONE clean,
 bounded pass integrating its highest-value improvements (fixing any terminology
 or sign slips, untangling major notation collisions, improving motivation/
 example placement, or adopting clearly cleaner proof simplifications)—while
-strictly respecting writing-principles.md and the Owner Scope Brief (do NOT
-bloat the paper, do NOT add defensive comparisons, and leave major scope
-choices for the owner). Recompile cleanly with pdflatex (3 passes, zero errors/
+strictly respecting writing-principles.md and the Owner Scope Brief (fix
+confusion at the root—merge, restructure, or delete the trigger rather than
+bolting on floating defensive sentences; do NOT bloat the paper, do NOT add
+defensive comparisons, and leave major scope choices for the owner). Recompile cleanly with pdflatex (3 passes, zero errors/
 warnings) and list exactly what you changed and what you left for owner judgment.
 ```
 

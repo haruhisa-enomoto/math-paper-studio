@@ -38,8 +38,19 @@ Style Note provided to writers). Do not load legacy writing or review checklists
   complete for a specialist reader in the area, with exact hypotheses stated
   where they are actually used.
 
-## 3. Natural human notation, environments, and equations
+## 3. Natural human notation, structure, diagrams, and equations
 
+- **Keep theorem statements well-proportioned and readable.** Avoid both long,
+  flat single-paragraph statements that bundle many conditions or conclusions
+  and overstuffed multi-part statements packing four or five heavy claims into
+  one theorem. Depending on what reads most naturally, organize a dense result
+  into a few crisp numbered parts, split distinct claims into separate focused
+  lemmas or propositions, or lift shared standing assumptions into an upright
+  `Setting` environment—never force itemization everywhere.
+- **Prefer visual displays and commutative diagrams in proofs.** Display the
+  exact sequences, distinguished triangles, and commutative diagrams being
+  used, and prefer diagram chasing over element chases or long prose
+  descriptions of maps.
 - **Name general mathematical notions naturally.** Use `Definition` (not
   `Construction`) for canonical, general mathematical objects; reserve
   `Construction` for ad-hoc or choice-dependent constructions.
@@ -65,11 +76,17 @@ Style Note provided to writers). Do not load legacy writing or review checklists
 - **Omit trivial specialist conventions.** Do not add routine convention
   warnings (such as passing between left and right modules via opposite rings)
   merely because a cited paper used the opposite side.
-- **Cite like a human mathematician.** Cite load-bearing theorems by their
-  numbered result (`[Source, Theorem 2.1]`), and cite unnumbered discussions,
-  background concepts, or general references simply by the work (`[Source]`) or
+- **Cite like a human mathematician.** Cite a work where its authors are first
+  named, and cite the published version rather than an arXiv preprint whenever
+  a paper is published. Cite load-bearing theorems by their numbered result
+  (`[Source, Theorem 2.1]`), and cite unnumbered discussions, background
+  concepts, or general references simply by the work (`[Source]`) or
   chapter/section. Keep forensic locators (`"first two displays"`,
   `"discussion preceding..."`, line numbers) and caveats about unrelated parts
   of cited papers in private audit records—never in the manuscript.
+- **Fix confusion at the root, not with floating patches.** When revising from
+  colleague feedback, merge the clarification into the sentence where it
+  belongs, restructure the passage, or delete the confusing trigger—never bolt
+  on a defensive sentence that only answers the reviewer.
 - **Clean compilation.** Ensure the manuscript compiles cleanly with `pdflatex`
   (zero errors, zero undefined references/citations, no bad overfull boxes).
