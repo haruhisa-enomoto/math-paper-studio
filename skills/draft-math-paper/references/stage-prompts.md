@@ -27,7 +27,18 @@ Write a compact, PROSE-FREE, mathematically sharp Proof Blueprint to
 <work-dir>/blueprint.md. Organize the cleanest definitions, theorem/proposition/
 lemma hierarchy, exact hypotheses (explicitly noting which assumptions—e.g.
 characteristic, finiteness—are needed in each part), standing conventions, and
-key proof mechanisms. Keep external comparisons strictly citation-only (do not
+key proof mechanisms. Also follow these structural rules:
+- Include a small motivating toy example (e.g., the simplest or degenerate
+  specialization, even if it fails a later hypothesis) right alongside each
+  major general construction.
+- Keep global standing conventions minimal; assign specialized notation,
+  cochain conventions, or auxiliary machinery to the exact section where it is
+  first used (just-in-time, not in an upfront dump), and avoid reusing the same
+  symbol for unrelated objects across sections.
+- Keep every theorem and proposition well-proportioned: avoid both long flat
+  single-paragraph statements and overstuffed 4–5 part jumbo statements by
+  splitting distinct or heavy claims into focused results.
+Keep external comparisons strictly citation-only (do not
 reconstruct other papers' constructions). End with:
 1. Clean verified bibliography entries (standard human citations, no forensic
    locators);
@@ -117,9 +128,11 @@ Do NOT load any skills. Read ONLY:
 
 Tasks:
 1. Polish Sections 2–N with fresh eyes: smooth compressed or robotic proof
-   prose into natural human mathematical English, eliminate throwaway aliases
-   and notation collisions, and preserve 100% of mathematical validity
-   (including any Stage 2 statement fixes).
+   prose into natural human mathematical English, convert dense prose
+   map-chasing into clean `tikz-cd` commutative diagrams or displayed exact
+   sequences/triangles where clearer, eliminate throwaway aliases and notation
+   collisions, and preserve 100% of mathematical validity (including any Stage 2
+   statement fixes).
 2. Write the Abstract and Section 1 (Introduction) COMPLETELY FROM A BLANK
    PAGE, knowing the exact finished body: seminar-talk opening leading with the
    central idea, clean main-theorem statements matching the body, concise
