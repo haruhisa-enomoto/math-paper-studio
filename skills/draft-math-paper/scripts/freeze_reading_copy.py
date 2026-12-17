@@ -116,8 +116,27 @@ def resolve_tex(tex_text: str, labels: dict[str, tuple[str, str]]) -> tuple[str,
     counts = {"eqref": 0, "ref": 0, "pageref": 0, "label_eq": 0, "label_other": 0}
     unresolved: list[str] = []
     math_stack: list[str] = []
+    # Pre-scan which numbered math environments already carry an explicit \tag{...}
+    raw_lines = tex_text.splitlines(keepends=True)
+    env_has_tag: set[int] = set()
+    scan_stack: list[tuple[str, int]] = []
+    for idx_line, line in enumerate(raw_lines):
+        code_scan, _ = _split_comment(line.rstrip("\r\n"))
+        for env in BEGIN_MATH_RE.findall(code_scan):
+            scan_stack.append((env, idx_line))
+        if scan_stack and re.search(r"\\tag\*?\{", code_scan):
+            env_has_tag.add(scan_stack[-1][1])
+        for env in END_MATH_RE.findall(code_scan):
+            if scan_stack and scan_stack[-1][0] == env:
+                scan_stack.pop()
+            else:
+                for k in range(len(scan_stack) - 1, -1, -1):
+                    if scan_stack[k][0] == env:
+                        scan_stack.pop(k)
+                        break
 
-    for line in tex_text.splitlines(keepends=True):
+    math_open_lines: list[tuple[str, int]] = []
+    for idx_line, line in enumerate(raw_lines):
         ending = ""
         if line.endswith("\r\n"):
             core, ending = line[:-2], "\r\n"
@@ -134,8 +153,11 @@ def resolve_tex(tex_text: str, labels: dict[str, tuple[str, str]]) -> tuple[str,
         closes = END_MATH_RE.findall(code)
         for env in opens:
             math_stack.append(env)
+            math_open_lines.append((env, idx_line))
 
         in_numbered_math = bool(math_stack)
+        already_tagged = bool(math_open_lines and math_open_lines[-1][1] in env_has_tag)
+        label_notes: list[str] = []
 
         def _replace(match: re.Match[str]) -> str:
             cmd, key = match.group(1), match.group(2)
@@ -157,18 +179,30 @@ def resolve_tex(tex_text: str, labels: dict[str, tuple[str, str]]) -> tuple[str,
             if cmd == "label":
                 if in_numbered_math:
                     counts["label_eq"] += 1
-                    return f"\\tag{{{num}}}"
+                    return "" if already_tagged else f"\\tag{{{num}}}"
                 counts["label_other"] += 1
-                return f"\\label{{{num}}}"
+                label_notes.append(num)
+                return ""
             return match.group(0)
 
         new_code = CMD_RE.sub(_replace, code)
+        if label_notes:
+            note_str = ", ".join(label_notes)
+            if comment:
+                comment = f"% [{note_str}] " + comment.lstrip("%").lstrip()
+            else:
+                comment = f" % [{note_str}]"
 
         for env in closes:
             if math_stack and math_stack[-1] == env:
                 math_stack.pop()
+                math_open_lines.pop()
             elif env in math_stack:
                 math_stack.remove(env)
+                for k in range(len(math_open_lines) - 1, -1, -1):
+                    if math_open_lines[k][0] == env:
+                        math_open_lines.pop(k)
+                        break
 
         out_lines.append(new_code + comment + ending)
 
