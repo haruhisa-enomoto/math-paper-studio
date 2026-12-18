@@ -46,7 +46,7 @@ start. Pass shell-CLI prompts via files (`"$(cat prompt.txt)"`).
 
 ```text
 Gate 0   Owner gives 5–10 line Scope Brief (+ optional Host Style Note)
-Stage 0  Fable 5.2 writes prose-free Proof Blueprint (+ Astra verified bib)
+Stage 0  Fable 5.2 writes blueprint.md + private stage0-notes.md (+ Astra verified bib)
 Stage 1  Fresh Neon writes Body Skeleton (Sections 2–N, [TODO] proofs, NO Intro)
          [Optional Gate 1: quick owner skim of the skeleton if requested]
 Stage 2  Astra fills ONLY \begin{proof}...\end{proof} blocks
@@ -61,7 +61,8 @@ Gate 2   Handoff: compiled PDF, CLEAN math audit, Opus read, and metrics
 ## Four architectural guardrails
 
 1. **Strict isolation:** every worker runs without legacy paper-writing/review
-   skills and reads only its explicit stage inputs.
+   skills and reads only its explicit stage inputs. Keep `stage0-notes.md`
+   private to the Coordinator and Astra—never pass it to Neon or Opus.
 2. **Blank-page Abstract & Introduction:** written once in Stage 3 after the
    body is proved, and refined at most once in Stage 4b.
 3. **Compiled-number reading copies:** run `scripts/freeze_reading_copy.py

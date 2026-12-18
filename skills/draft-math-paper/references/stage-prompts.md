@@ -18,20 +18,22 @@ Prompt (`stage0-prompt.txt`):
 ```text
 You are creating the Proof Blueprint (Stage 0). Do NOT load any skills.
 Read ONLY:
+- <path>/writing-principles.md (for structure, pacing, and what to omit; do NOT write paper prose)
 - <owner scope brief path>
 - <mathematical notes / verified sources>
 - <private verified bibliography / citation facts path, if available>
 
-Write a compact, PROSE-FREE Proof Blueprint to <work-dir>/blueprint.md:
-- Clean definitions, well-proportioned theorem/proposition/lemma hierarchy,
-  exact hypotheses, key proof mechanisms, and brief illuminating examples where
-  they make a general construction click.
-- Minimal upfront conventions: place specialized tools where first needed, and
-  keep notation non-colliding across sections.
-- Citation-only external comparisons (do not reconstruct other papers). Omit
-  internal claim-scope disclaimers and verification-status boilerplate.
-- End with verified bibliography entries and a factual provenance note if an
-  AI-usage disclosure is requested.
+Write a compact, PROSE-FREE Proof Blueprint to <work-dir>/blueprint.md
+containing ONLY paper-facing mathematics (clean definitions, theorem/
+proposition/lemma hierarchy with exact hypotheses, key proof mechanisms, brief
+illuminating examples, verified bibliography entries, and a concise factual
+AI-provenance summary if requested), following writing-principles.md for
+structure and what to omit.
+
+Put ALL private notes—routine convention-switch checks, re-derived signs to
+verify, claim-scope guards, internal verification-status notes, or
+memory-recalled citation tags—in a separate file <work-dir>/stage0-notes.md.
+That file is read only by the Coordinator and Astra, never by prose writers.
 
 Do NOT write paper prose, Abstract, or Introduction. Do NOT touch files outside
 <work-dir>/ or commit anything.
@@ -56,7 +58,8 @@ Write <work-dir>/main.tex containing:
 3. Complete Body Skeleton (Sections 2–N) and \begin{thebibliography}:
    all section openings, motivations, examples, definitions, remarks,
    transitions, and exact theorem/proposition/lemma statements following
-   writing-principles.md.
+   writing-principles.md (omit any stray private verification or routine
+   convention-switch notes from the blueprint).
    For every proof, write ONLY:
    `\begin{proof}\emph{[TODO for proof-filler: <1–2 line summary>]}\end{proof}`
 
@@ -80,7 +83,8 @@ You are the Proof-Filler (Stage 2). Do NOT load any skills.
 Read ONLY:
 1. <work-dir>/main.tex
 2. <work-dir>/blueprint.md
-3. <optional math notes if needed to verify a calculation>
+3. <work-dir>/stage0-notes.md (if present, for flagged signs/conventions to verify)
+4. <optional math notes if needed to verify a calculation>
 
 Replace every `\begin{proof}\emph{[TODO for proof-filler: ...]}\end{proof}` in
 <work-dir>/main.tex with a complete, rigorous proof (using diagrams or clear

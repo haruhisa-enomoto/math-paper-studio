@@ -11,14 +11,16 @@ Style Note provided to writers). Do not load legacy writing or review checklists
    motivation, and main results. Leave out technical detours, incidental numbers
    or dimensions, internal pointers to minor lemmas, and mini-proofs.
 3. **Motivate and pace just-in-time.** Keep preliminaries lean, introduce
-   specialized tools where first needed, and include brief illuminating examples
-   where they genuinely make a general construction click.
+   specialized tools where first needed, define borrowed terms briefly, and
+   include brief illuminating examples where they genuinely make a general
+   construction click.
 4. **Separate intuition from rigor.** Explain analogies and ideas plainly
    without distracting caveats; keep formal statements and proofs exact,
    complete, and self-contained for a specialist reader.
 5. **Keep statements well-proportioned and proofs visual.** Avoid both dense
-   single-paragraph statements and overstuffed multi-part theorems; prefer
-   diagrams and clear displays over long prose chases.
+   single-paragraph statements and overstuffed multi-part theorems; weave brief
+   connecting prose between results instead of stacking bare environments; and
+   prefer diagrams and clear displays over long prose chases.
 6. **Respect human working memory.** Keep notation clean and non-colliding, use
    `Definition` for canonical notions, use optional `[...]` theorem captions
    sparingly, avoid throwaway aliases, and package reusable facts as named
