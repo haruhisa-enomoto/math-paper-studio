@@ -54,6 +54,8 @@ Stage 3  Fresh Neon polishes body proofs + writes Abstract & Intro from a BLANK 
 Stage 4  In parallel:
            - Astra read-only full math audit -> Neon fixes slips -> CLEAN
            - Opus plain colleague read (zero skills, compiled-number reading copy)
+         [Optional Gate 1.5: owner skims Intro + Opus read + optional triage menu,
+          approving/vetoing items before Stage 4b runs]
 Stage 4b ONE bounded colleague-feedback pass (Neon) + Astra read-only re-audit -> CLEAN
 Gate 2   Handoff: compiled PDF, CLEAN math audit, Opus read, and metrics
 ```
@@ -69,8 +71,9 @@ Gate 2   Handoff: compiled PDF, CLEAN math audit, Opus read, and metrics
    <main.tex> <reading-copy.tex> --aux <main.aux>` before Opus reads so
    `\ref`/`\eqref`/`\label` resolve to exact compiled numbers (1-to-1 lines).
 4. **One bounded Stage 4b pass:** absorb high-value clarity and proportion
-   improvements once, re-audit with Astra until `CLEAN`, and escalate taste or
-   major scope choices to the owner at Gate 2. Never loop.
+   improvements (incorporating Opus's approved points plus any Gate 1.5 owner
+   picks and vetoes) once, re-audit with Astra until `CLEAN`, and escalate taste
+   or major scope choices to the owner at Gate 2. Never loop.
 
 ## Verification
 
