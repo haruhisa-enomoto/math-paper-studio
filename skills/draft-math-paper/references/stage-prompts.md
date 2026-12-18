@@ -28,7 +28,8 @@ Write a compact, PROSE-FREE Proof Blueprint to <work-dir>/blueprint.md:
   they make a general construction click.
 - Minimal upfront conventions: place specialized tools where first needed, and
   keep notation non-colliding across sections.
-- Citation-only external comparisons (do not reconstruct other papers).
+- Citation-only external comparisons (do not reconstruct other papers). Omit
+  internal claim-scope disclaimers and verification-status boilerplate.
 - End with verified bibliography entries and a factual provenance note if an
   AI-usage disclosure is requested.
 
@@ -182,7 +183,8 @@ Send `<work-dir>/opus-colleague.md` to the Stage 3 Neon subagent via
 Read <work-dir>/opus-colleague.md. Make ONE bounded pass integrating its
 highest-value clarity, proportion, and notation improvements following
 writing-principles.md and the Owner Scope Brief—fixing confusion at the root
-without bloating the paper, and leaving major scope choices for the owner.
+without bloating the paper or tacking on parentheticals to the introduction,
+and leaving major scope choices for the owner.
 Recompile cleanly (3 passes, zero errors/warnings) and summarize what you
 changed and what you left for owner judgment.
 ```
